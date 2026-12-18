@@ -24,7 +24,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-latest, windows-latest, macos-26-intel]
 
     steps:
       - uses: actions/checkout@v4
@@ -33,13 +33,24 @@ jobs:
 
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.15"
+          allow-prereleases: true
           cache: pip
           cache-dependency-path: requirements.txt
 
       - name: Install dependencies
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           python -m pip install --upgrade pip
+          if [ "${{ runner.os }}" = "macOS" ]; then
+            gh release download qt-6.12.0-python-3.15-macos-14.4-v2 \
+              --repo GoldensHQ/QTBuildMacOS \
+              --pattern '*.whl' \
+              --dir /tmp/pyside6-wheels
+            python -m pip install /tmp/pyside6-wheels/*.whl
+          fi
           python -m pip install -r requirements.txt pyinstaller
 
       - name: Build
@@ -59,7 +70,7 @@ jobs:
       - name: Package (macOS)
         if: runner.os == 'macOS'
         run: |
-          ditto -c -k --sequesterRsrc --keepParent dist/TemplateBuild.app "TemplateBuild-macos-${{ runner.arch }}.zip"
+          ditto -c -k --sequesterRsrc --keepParent dist/TemplateBuild.app "TemplateBuild-macos-universal2.zip"
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
