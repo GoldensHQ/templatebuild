@@ -1,0 +1,18 @@
+<RCC>
+    <qresource prefix="/">
+        <file>qml/AppButton.qml</file>
+        <file>qml/ComboBoxStyled.qml</file>
+        <file>qml/Inspector.qml</file>
+        <file>qml/IssueRow.qml</file>
+        <file>qml/LabeledField.qml</file>
+        <file>qml/Main.qml</file>
+        <file>qml/NuggetPreview.qml</file>
+        <file>qml/PreviewPage.qml</file>
+        <file>qml/theme.js</file>
+        <file>qml/Toggle.qml</file>
+        <file>qml/TweakCard.qml</file>
+        <file>qml/WriteEditor.qml</file>
+        <file>assets/icon.svg</file>
+        <file>assets/InterVariable.ttf</file>
+    </qresource>
+</RCC>
