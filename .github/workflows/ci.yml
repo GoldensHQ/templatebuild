@@ -41,10 +41,10 @@ jobs:
         uses: jurplel/install-qt-action@v4.5.0
         with:
           setup-python: false
-          version: '6.12.1'
+          version: '6.12.0'
           host: linux
           target: desktop
-          arch: gcc_64
+          arch: linux_gcc_64
           modules: qtshadertools
           cache: true
 
